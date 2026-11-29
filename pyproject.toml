@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solidcraft-text-to-cad"
+version = "0.1.0"
+description = "Natural language to parametric CAD via SolidCraft MCP, with a build123d/CadQuery fallback"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Sumant Jain"}]
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+cadquery = [
+    "cadquery>=2.5",
+    "build123d>=0.9",
+]
+
+[project.scripts]
+sctc = "solidcraft_text_to_cad.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
