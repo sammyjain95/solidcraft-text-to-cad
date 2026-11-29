@@ -8,9 +8,11 @@ pip install -e ".[cadquery]"             # plus the fallback kernel
 python -m solidcraft_text_to_cad doctor  # environment + MCP handshake
 python -m solidcraft_text_to_cad plan "<prompt>" [--name part]
 python -m solidcraft_text_to_cad plan-room "<prompt>" [--name room]
+python -m solidcraft_text_to_cad plan-interior "<prompt>" [--style forest] [--mood calm]
 python -m solidcraft_text_to_cad build <spec.json> --dry-run
 python -m solidcraft_text_to_cad build <spec.json>   # live SolidCraft
 python -m solidcraft_text_to_cad build <room-spec.json> --export-dir outputs/room
+python -m solidcraft_text_to_cad build-interior <interior-spec.json> --export-dir outputs/interior
 python -m solidcraft_text_to_cad verify <spec.json>
 python -m solidcraft_text_to_cad export <spec.json> --output outputs/part.step
 python -m pytest -q
@@ -88,3 +90,12 @@ python -m pytest -q
   re-opened and re-measured identical. See docs/ROOM_SPEC.md and
   docs/ROOM_TEST_2026-11-28.md. One room shell only: no roof, door
   leaf, glass, stairs, or multi-room layout.
+- Interiors ARE verified live (2026-11-29, SolidCraft 0.51.2):
+  `plan-interior` + `build-interior --export-dir` builds the
+  52-body furnished room in one session (shell, furniture, colour,
+  measure, appearance.list, gated export, screenshots) for two
+  palettes, warm-terracotta and forest, each 52/52 bodies, total
+  volume 16,081,932,238 mm3 exact, 100% coloured, GLB parses with
+  all palette hexes present. See docs/INTERIOR_DESIGN.md and
+  outputs/interior-test-palettes/. GLB baseColorFactor is linear
+  light: convert back to sRGB before comparing hexes.
