@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Outputs (per-run artefacts, never committed)
+outputs/
+*.sc
+*.step
+*.stp
+*.iges
+*.igs
+*.3mf
+*.stl
+*.obj
+*.glb
+*.usd
+*.3dm
+*.urdf
+*.mjcf
+*.sdf
+# Note: example STEP/GLTF files under examples/ are exempt by design;
+# the patterns above only match at repo root via outputs/ and the
+# explicit negation below is intentionally absent: keep examples
+# as JSON/Markdown only, no binary exports in the repo.
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
