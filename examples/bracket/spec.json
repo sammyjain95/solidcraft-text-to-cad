@@ -1,0 +1,67 @@
+{
+  "name": "bracket",
+  "units": "mm",
+  "features": [
+    {
+      "kind": "box",
+      "name": "base_plate",
+      "dimensions": {
+        "length": 60.0,
+        "width": 40.0,
+        "thickness": 8.0
+      },
+      "expressions": {
+        "length": "length",
+        "width": "width",
+        "thickness": "thickness"
+      },
+      "body": "main",
+      "extra": {}
+    },
+    {
+      "kind": "hole",
+      "name": "hole_0",
+      "dimensions": {
+        "diameter": 10.0
+      },
+      "expressions": {},
+      "body": "main",
+      "extra": {
+        "through": true
+      }
+    },
+    {
+      "kind": "hole",
+      "name": "hole_1",
+      "dimensions": {
+        "diameter": 10.0
+      },
+      "expressions": {},
+      "body": "main",
+      "extra": {
+        "through": true
+      }
+    }
+  ],
+  "dimensions": {
+    "length": 60.0,
+    "width": 40.0,
+    "thickness": 8.0
+  },
+  "holes": [
+    {
+      "diameter": 10.0,
+      "index": 0,
+      "through": true
+    },
+    {
+      "diameter": 10.0,
+      "index": 1,
+      "through": true
+    }
+  ],
+  "material": null,
+  "tolerances": {},
+  "assumptions": [],
+  "missing": []
+}
