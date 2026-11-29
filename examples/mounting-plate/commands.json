@@ -1,0 +1,60 @@
+[
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "base_sketch"
+    }
+  },
+  {
+    "command": "sketch.rectangle.two_point",
+    "params": {
+      "sketch": "base_sketch",
+      "p0": [
+        0.0,
+        0.0
+      ],
+      "p1": [
+        40.0,
+        20.0
+      ]
+    }
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "base_sketch",
+      "distance": 6.0,
+      "body_name": "main"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "hole_sketch_0",
+      "offset": 6.0
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "sketch": "hole_sketch_0",
+      "center": [
+        20.0,
+        10.0
+      ],
+      "radius": 4.0
+    }
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "hole_sketch_0",
+      "distance": 6.0,
+      "direction": "negative",
+      "body_name": "main",
+      "operation": "cut"
+    }
+  }
+]
