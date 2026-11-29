@@ -1,0 +1,90 @@
+# AGENTS.md: operating manual for the OpenCode agent
+
+## Commands
+
+```bash
+pip install -e .                         # install (Python >= 3.11)
+pip install -e ".[cadquery]"             # plus the fallback kernel
+python -m solidcraft_text_to_cad doctor  # environment + MCP handshake
+python -m solidcraft_text_to_cad plan "<prompt>" [--name part]
+python -m solidcraft_text_to_cad plan-room "<prompt>" [--name room]
+python -m solidcraft_text_to_cad build <spec.json> --dry-run
+python -m solidcraft_text_to_cad build <spec.json>   # live SolidCraft
+python -m solidcraft_text_to_cad build <room-spec.json> --export-dir outputs/room
+python -m solidcraft_text_to_cad verify <spec.json>
+python -m solidcraft_text_to_cad export <spec.json> --output outputs/part.step
+python -m pytest -q
+```
+
+## Conventions
+
+- Units are millimetres. Z is up. Modelling angles are degrees, camera
+  angles are radians.
+- Always pass an explicit `body_name` (default `main`).
+- Parametric dims are expression strings where the server supports them
+  (for example `length / 2`); keep the numeric value in the Spec too.
+- Sketch on XY, extrude along +Z. Holes are sketch plus extrude with
+  `operation: "cut"`.
+- One active design at a time. One Spec per part.
+- No randomness anywhere. Same prompt, same Spec, same commands.
+- No em dashes in docs or drafts. Use commas, periods, or colons.
+- Label substantive claims FACT, ASSUMPTION, or INFERENCE where numbers
+  are claimed. Never invent a number or estimate; mark unverified
+  figures UNVERIFIED.
+
+## Workflow
+
+1. Plan first (`skills/plan/SKILL.md`, `prompts/planner.md`).
+   Deterministic extraction, then the LLM prompt. Save the run folder
+   before building.
+2. Never invent a missing dimension. Ask the user, or record an explicit
+   ASSUMPTION with a default value and the reason, using
+   `planner.apply_assumption`. The assumption stays visible in the Spec.
+   A prompt that asks for a room is planned as a RoomSpec, never
+   collapsed into a single plate. Any feature no schema can represent
+   (roof, stairs, threads, gears, assemblies) goes in `unsupported`:
+   for a room the shell is still built and the extras are flagged;
+   for a part the build is refused. Never drop a requested feature
+   silently.
+3. Build with one atomic SolidCraft `batch`
+   (`skills/solidcraft-modeling/SKILL.md`). Check command names with
+   `list_commands` and `describe_command` first; tool names move fast
+   between releases. On batch failure SolidCraft rolls back; read the
+   error, fix the Spec, rebuild. Do not resend blindly.
+4. Verify (`skills/verify/SKILL.md`, `docs/VERIFICATION.md`).
+   DFM from the Spec, then `measure` and `body_topology` from the live
+   build, then a screenshot review. Exit codes: 0 pass, 1 fail,
+   3 not checked.
+5. Gated delivery: export is refused on any FAIL. Fix, rebuild, and
+   re-verify from scratch. Never edit a report to pass, never widen a
+   tolerance to make a failure pass.
+6. Long bridged calls may return `pending` or `running`. Wait; never
+   resend the same call. Per-call timeout is over 330 s.
+7. Headless runs need `--allow-path` for every directory read or written.
+
+## Verification gates
+
+- DFM: min thickness 0.5 mm, min hole diameter 1.0 mm, min wall 1.0 mm.
+- Volume tolerance 2 percent relative; bbox tolerance 0.1 mm.
+- Topology hole count must equal the Spec hole count.
+- A report with NOT_CHECKED volume or bbox is not a pass.
+- A vision pass never overrides a numeric FAIL.
+- Judge the finished part independently (`prompts/judge.md`) before
+  calling the task done.
+
+## Repo status
+
+- Tests pass without SolidCraft installed (fake in-process MCP server).
+- Live MCP build, measurement, screenshot, and export ARE verified
+  against SolidCraft 0.51.2 (2026-11-28, headless, Linux x86_64):
+  bracket, mounting-plate, and enclosure all built, measured volume
+  matching the Spec to <0.001 percent, STEP/STL/GLB exported, STEP
+  re-opened and re-measured identical. See docs/LIVE_TEST_2026-11-28.md.
+  Record the version from `doctor` on first live run on a new machine.
+- Rooms ARE verified live the same way (2026-11-28, SolidCraft 0.51.2):
+  a 4000 x 3000 mm room and a 5000 x 4000 mm room, both built through
+  the repo CLI (`plan-room`, then `build --export-dir`), measured
+  volume matching the RoomSpec exactly per body and in total, STEP
+  re-opened and re-measured identical. See docs/ROOM_SPEC.md and
+  docs/ROOM_TEST_2026-11-28.md. One room shell only: no roof, door
+  leaf, glass, stairs, or multi-room layout.
