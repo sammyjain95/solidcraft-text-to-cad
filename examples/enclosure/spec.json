@@ -1,0 +1,101 @@
+{
+  "name": "enclosure",
+  "units": "mm",
+  "features": [
+    {
+      "kind": "box",
+      "name": "base_plate",
+      "dimensions": {
+        "length": 100.0,
+        "width": 80.0,
+        "thickness": 3.0
+      },
+      "expressions": {
+        "length": "length",
+        "width": "width",
+        "thickness": "thickness"
+      },
+      "body": "main",
+      "extra": {}
+    },
+    {
+      "kind": "hole",
+      "name": "hole_0",
+      "dimensions": {
+        "diameter": 4.0
+      },
+      "expressions": {},
+      "body": "main",
+      "extra": {
+        "through": true
+      }
+    },
+    {
+      "kind": "hole",
+      "name": "hole_1",
+      "dimensions": {
+        "diameter": 4.0
+      },
+      "expressions": {},
+      "body": "main",
+      "extra": {
+        "through": true
+      }
+    },
+    {
+      "kind": "hole",
+      "name": "hole_2",
+      "dimensions": {
+        "diameter": 4.0
+      },
+      "expressions": {},
+      "body": "main",
+      "extra": {
+        "through": true
+      }
+    },
+    {
+      "kind": "hole",
+      "name": "hole_3",
+      "dimensions": {
+        "diameter": 4.0
+      },
+      "expressions": {},
+      "body": "main",
+      "extra": {
+        "through": true
+      }
+    }
+  ],
+  "dimensions": {
+    "length": 100.0,
+    "width": 80.0,
+    "thickness": 3.0
+  },
+  "holes": [
+    {
+      "diameter": 4.0,
+      "index": 0,
+      "through": true
+    },
+    {
+      "diameter": 4.0,
+      "index": 1,
+      "through": true
+    },
+    {
+      "diameter": 4.0,
+      "index": 2,
+      "through": true
+    },
+    {
+      "diameter": 4.0,
+      "index": 3,
+      "through": true
+    }
+  ],
+  "material": null,
+  "tolerances": {},
+  "assumptions": [],
+  "missing": []
+}
