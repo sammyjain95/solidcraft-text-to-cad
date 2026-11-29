@@ -129,8 +129,13 @@ def _command_ids(available) -> set[str]:
 def build(spec: DesignSpec, client=None, dry_run: bool = False) -> dict:
     """Build via a live client, or return the command list in dry_run mode.
 
-    Dispatches on spec kind: RoomSpec builds go through room.build_room.
+    Dispatches on spec kind: RoomSpec builds go through room.build_room,
+    InteriorSpec builds go through interior.build_interior.
     """
+    if getattr(spec, "kind", "part") == "interior":
+        from .interior import build_interior
+
+        return build_interior(spec, client=client, dry_run=dry_run)
     if getattr(spec, "kind", "part") == "room":
         from .room import build_room
 
