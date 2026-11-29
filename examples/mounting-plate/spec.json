@@ -1,0 +1,50 @@
+{
+  "name": "mounting-plate",
+  "units": "mm",
+  "features": [
+    {
+      "kind": "box",
+      "name": "base_plate",
+      "dimensions": {
+        "length": 40.0,
+        "width": 20.0,
+        "thickness": 6.0
+      },
+      "expressions": {
+        "length": "length",
+        "width": "width",
+        "thickness": "thickness"
+      },
+      "body": "main",
+      "extra": {}
+    },
+    {
+      "kind": "hole",
+      "name": "hole_0",
+      "dimensions": {
+        "diameter": 8.0
+      },
+      "expressions": {},
+      "body": "main",
+      "extra": {
+        "through": true
+      }
+    }
+  ],
+  "dimensions": {
+    "length": 40.0,
+    "width": 20.0,
+    "thickness": 6.0
+  },
+  "holes": [
+    {
+      "diameter": 8.0,
+      "index": 0,
+      "through": true
+    }
+  ],
+  "material": null,
+  "tolerances": {},
+  "assumptions": [],
+  "missing": []
+}
