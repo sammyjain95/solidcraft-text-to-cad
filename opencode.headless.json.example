@@ -1,0 +1,27 @@
+# This file is the canonical opencode.json. The headless variant below is
+# documentation only: copy the block you need into opencode.json.
+#
+# Headless (no GUI, explicit path allow-list):
+# {
+#   "mcp": {
+#     "solidcraft": {
+#       "type": "local",
+#       "command": ["solidcraft-cli", "mcp", "--allow-path", "/path/to/work"],
+#       "enabled": true
+#     }
+#   }
+# }
+#
+# Absolute binary path (use when solidcraft-cli is not on PATH):
+# {
+#   "mcp": {
+#     "solidcraft": {
+#       "type": "local",
+#       "command": ["/path/to/solidcraft-cli", "mcp"],
+#       "enabled": true
+#     }
+#   }
+# }
+#
+# One-command setup (official):
+#   solidcraft-cli mcp setup --client opencode
