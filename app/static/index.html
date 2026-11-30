@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolidCraft Room Builder (Small)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #1c1710; background: #faf7f1; }
+  header { padding: 10px 16px; background: #1c1710; color: #faf7f1; }
+  header h1 { margin: 0; font-size: 18px; }
+  header p { margin: 2px 0 0; font-size: 13px; color: #d8cdb8; }
+  main { display: flex; gap: 12px; padding: 12px; align-items: flex-start; }
+  .panel { background: #fff; border: 1px solid #e4d9c2; border-radius: 8px; padding: 12px; }
+  #left-panel { width: 300px; flex: none; }
+  #right-panel { width: 300px; flex: none; }
+  #centre { flex: 1; min-width: 0; }
+  h2 { font-size: 14px; margin: 14px 0 6px; }
+  h2:first-child { margin-top: 0; }
+  label { display: block; font-size: 13px; margin: 8px 0 2px; }
+  input[type="text"], input[type="number"], select, textarea { width: 100%; padding: 6px 8px; font-size: 14px; border: 1px solid #c9bda6; border-radius: 4px; background: #fff; color: inherit; }
+  textarea { min-height: 64px; resize: vertical; }
+  .dims { display: flex; gap: 8px; }
+  .dims div { flex: 1; }
+  button { padding: 7px 12px; font-size: 14px; border-radius: 4px; border: 1px solid #b9903f; background: #b9903f; color: #fff; cursor: pointer; margin: 6px 4px 0 0; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button.secondary { background: #fff; color: #1c1710; border-color: #c9bda6; }
+  button.active-style { outline: 3px solid #1c1710; }
+  #viewer-wrap { position: relative; background: #e8e4dc; border: 1px solid #e4d9c2; border-radius: 8px; height: 520px; }
+  #viewer { width: 100%; height: 100%; display: block; border-radius: 8px; }
+  #viewer-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: #6f6455; pointer-events: none; font-size: 14px; }
+  #viewer-overlay.hidden { display: none; }
+  #viewer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; }
+  #version-label { font-size: 14px; font-weight: 600; margin-left: auto; }
+  #status { margin-top: 8px; font-size: 13px; min-height: 20px; }
+  #status.error { color: #a93226; }
+  #status.ok { color: #2f7d4f; }
+  #readback { font-size: 13px; background: #faf7f1; border: 1px solid #e4d9c2; border-radius: 4px; padding: 8px; margin-top: 8px; white-space: pre-wrap; }
+  #readback:empty { display: none; }
+  .check-list label { display: flex; align-items: center; gap: 6px; margin: 4px 0; font-size: 13px; }
+  .check-list input { width: auto; }
+  .style-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+  .style-grid button { margin: 0; }
+  #version-list { list-style: none; padding: 0; margin: 6px 0; font-size: 13px; }
+  #version-list li { padding: 4px 6px; border: 1px solid #e4d9c2; border-radius: 4px; margin-bottom: 4px; cursor: pointer; }
+  #version-list li.current { background: #f5e6c8; border-color: #b9903f; font-weight: 600; }
+  .export-links a { display: inline-block; margin: 4px 8px 4px 0; font-size: 13px; color: #2a7f7f; }
+  .shots { display: flex; gap: 8px; margin-top: 8px; }
+  .shots figure { margin: 0; flex: 1; min-width: 0; }
+  .shots img { width: 100%; display: block; border: 1px solid #e4d9c2; border-radius: 4px; background: #fff; }
+  .shots figcaption { font-size: 12px; color: #6f6455; text-align: center; margin-top: 2px; }
+  #compare-shots { display: none; }
+  #compare-shots.visible { display: flex; }
+  #project-list { font-size: 13px; }
+  #project-list li { cursor: pointer; }
+  .hint { font-size: 12px; color: #6f6455; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/"
+  }
+}
+</script>
+</head>
+<body>
+<header>
+  <h1>SolidCraft Room Builder (Small)</h1>
+  <p>One room, one verified build at a time. Every change builds a new version, never overwrites the last one.</p>
+</header>
+<main>
+  <section id="left-panel" class="panel" aria-label="Plan">
+    <h2>1. Describe the room</h2>
+    <label for="prompt">Prompt</label>
+    <textarea id="prompt" placeholder="e.g. forest living room, 5.4 x 4.4 m">forest living room</textarea>
+    <div class="dims">
+      <div>
+        <label for="room-length">Length (mm)</label>
+        <input id="room-length" type="number" value="5400" min="5000" step="100">
+      </div>
+      <div>
+        <label for="room-width">Width (mm)</label>
+        <input id="room-width" type="number" value="4400" min="4000" step="100">
+      </div>
+    </div>
+    <p class="hint">Minimum clear room is 5000 x 4000 mm (default interior layout envelope).</p>
+    <label for="style-select">Style</label>
+    <select id="style-select"></select>
+    <label for="mood-select">Mood (optional)</label>
+    <select id="mood-select">
+      <option value="">No mood</option>
+    </select>
+    <button id="plan-btn" type="button">Plan</button>
+
+    <h2>2. Read back</h2>
+    <div id="readback" aria-live="polite"></div>
+    <button id="confirm-btn" type="button" disabled>Confirm plan</button>
+    <p class="hint">Check the read back first. Nothing builds until you confirm.</p>
+
+    <h2>3. Build</h2>
+    <label for="project-name">Project name</label>
+    <input id="project-name" type="text" value="living_room">
+    <button id="build-btn" type="button" disabled>Build</button>
+    <div id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="centre" aria-label="Viewer">
+    <div id="viewer-wrap">
+      <canvas id="viewer"></canvas>
+      <div id="viewer-overlay">No model loaded yet. Plan a room, confirm it, then build.</div>
+    </div>
+    <div id="viewer-bar">
+      <button id="view-iso" type="button">Iso</button>
+      <button id="view-top" type="button">Top</button>
+      <button id="view-front" type="button">Front</button>
+      <button id="auto-orbit-btn" type="button" aria-pressed="false">Auto-orbit: off</button>
+      <span id="version-label">No version yet</span>
+    </div>
+    <div class="shots">
+      <figure>
+        <img id="shot-iso" alt="Isometric screenshot of the current version">
+        <figcaption>Iso screenshot</figcaption>
+      </figure>
+      <figure>
+        <img id="shot-top" alt="Top screenshot of the current version">
+        <figcaption>Top screenshot</figcaption>
+      </figure>
+    </div>
+    <div class="shots" id="compare-shots">
+      <figure>
+        <img id="compare-a-img" alt="Screenshot of compare version A">
+        <figcaption id="compare-a-cap">Version A</figcaption>
+      </figure>
+      <figure>
+        <img id="compare-b-img" alt="Screenshot of compare version B">
+        <figcaption id="compare-b-cap">Version B</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="right-panel" class="panel" aria-label="Edit and export">
+    <h2>Palette (style swap)</h2>
+    <p class="hint">Swapping the palette edits the spec and rebuilds. A new version is created.</p>
+    <div class="style-grid" id="style-buttons"></div>
+
+    <h2>Furniture</h2>
+    <p class="hint">Untick to remove a piece, tick to add it back. Each change rebuilds as a new version.</p>
+    <div class="check-list" id="furniture-list"></div>
+
+    <h2>Versions</h2>
+    <ul id="version-list"></ul>
+    <label for="compare-a">Compare A</label>
+    <select id="compare-a"></select>
+    <label for="compare-b">Compare B</label>
+    <select id="compare-b"></select>
+    <button id="compare-btn" type="button">Compare (screenshots)</button>
+    <button id="compare-view-a" type="button" class="secondary">View A in 3D</button>
+    <button id="compare-view-b" type="button" class="secondary">View B in 3D</button>
+
+    <h2>Export (current version)</h2>
+    <div class="export-links">
+      <a id="export-glb" href="#" download>GLB</a>
+      <a id="export-step" href="#" download>STEP</a>
+      <a id="export-stl" href="#" download>STL</a>
+      <a id="export-iso" href="#" download>Iso PNG</a>
+      <a id="export-top" href="#" download>Top PNG</a>
+    </div>
+
+    <h2>Projects</h2>
+    <button id="refresh-projects-btn" type="button" class="secondary">Refresh project list</button>
+    <ul id="project-list"></ul>
+    <p class="hint">Click a project to reopen its latest version. The project name above is used for the next build.</p>
+  </section>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
