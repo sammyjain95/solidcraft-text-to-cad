@@ -275,6 +275,13 @@ def cmd_doctor(args) -> int:
     return doctor_main()
 
 
+def cmd_serve(args) -> int:
+    from .serve import run as serve_run
+
+    serve_run(host=args.host, port=args.port)
+    return EXIT_PASS
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="solidcraft_text_to_cad",
@@ -333,6 +340,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     pd = sub.add_parser("doctor", help="Check SolidCraft, Python and MCP handshake")
     pd.set_defaults(func=cmd_doctor)
+
+    ps = sub.add_parser("serve", help="Serve the Small viewer on 127.0.0.1:8123")
+    ps.add_argument("--host", default="127.0.0.1")
+    ps.add_argument("--port", type=int, default=8123)
+    ps.set_defaults(func=cmd_serve)
     return p
 
 
