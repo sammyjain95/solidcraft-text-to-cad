@@ -110,6 +110,19 @@ Full table with what was deliberately NOT copied:
   `docs/LIVE_TEST_2026-11-28.md`, `docs/ROOM_TEST_2026-11-28.md`,
   and `docs/ROOM_SPEC.md`, and the repo status in `AGENTS.md`.
 
+## Courtyard house (Blender, not SolidCraft)
+
+A whole house is outside what the SolidCraft pipeline can represent
+(roof, door leaf, glass, assemblies are `unsupported` there), so the
+14 x 14 m single-storey Japanese courtyard house is built in Blender
+as one Python script, every part its own object: 1,009 objects,
+verified 2026-11-30. See `examples/courtyard-house/` and
+`docs/BLUEPRINT_HOUSE.md`. The plan sketch it started from did not
+add up (two rooms labelled 3.5 x 3.5 m drawn 7 m wide, a duplicated
+entry label, no wall thickness or door sizes), so the build uses the
+corrected layout in the script. Renders are a design preview, not
+the photoreal reference images in `examples/courtyard-house/reference/`.
+
 ## Layout
 
 - `src/solidcraft_text_to_cad/`: spec, room, planner, builder, MCP client,
@@ -117,9 +130,10 @@ Full table with what was deliberately NOT copied:
 - `skills/`: plan, solidcraft-modeling, verify (agent skill files)
 - `prompts/`: planner, repair, judge, vision-review
 - `examples/`: bracket, enclosure, mounting-plate (prompt, spec,
-  commands, expected checks)
+  commands, expected checks), courtyard-house (Blender build script,
+  renders, reference images)
 - `docs/`: best practices, architecture, SolidCraft MCP, verification,
-  room spec, live test, room test
+  room spec, live test, room test, Blueprint courtyard house
 - `scripts/doctor.py`, `tests/`, `.github/workflows/ci.yml`
 
 ## License
