@@ -109,3 +109,10 @@ python -m pytest -q
   in the script. A whole house is outside RoomSpec by design.
   No Blueprint build has been run yet; the skill is installed at
   ~/.claude/skills/blueprint/ and its courtyard assets are fetched.
+- 3D creation procedure: the end-to-end methodology is
+  docs/3D_CREATION_PROCEDURE.md (steps 0-10: choose the pipeline,
+  read the plan into numbers, fix the material lock, plan, build,
+  gated verify, render, viewer, record, push, checklist). The
+  rules behind it are docs/CREATION_GUIDELINES.md. Before
+  starting a 3D, read the procedure; before reporting one done,
+  run its checklist.
