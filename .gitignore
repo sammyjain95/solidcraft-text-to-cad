@@ -29,6 +29,15 @@ outputs/
 # the patterns above only match at repo root via outputs/ and the
 # explicit negation below is intentionally absent: keep examples
 # as JSON/Markdown only, no binary exports in the repo.
+# Exception, 2026-11-30: the courtyard-house example commits its
+# renders and reference images (PNG/WebP under
+# examples/courtyard-house/renders/ and reference/), because the
+# pictures are the deliverable there. house.blend stays uncommitted:
+# rerun build_house.py to regenerate it.
+!examples/courtyard-house/renders/*.png
+!examples/courtyard-house/reference/*.webp
+*.blend
+*.blend1
 
 # Env and secrets
 .env
