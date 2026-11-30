@@ -13,6 +13,7 @@ python -m solidcraft_text_to_cad build <spec.json> --dry-run
 python -m solidcraft_text_to_cad build <spec.json>   # live SolidCraft
 python -m solidcraft_text_to_cad build <room-spec.json> --export-dir outputs/room
 python -m solidcraft_text_to_cad build-interior <interior-spec.json> --export-dir outputs/interior
+python -m solidcraft_text_to_cad serve  # Small app: local web UI on http://127.0.0.1:8123
 python -m solidcraft_text_to_cad verify <spec.json>
 python -m solidcraft_text_to_cad export <spec.json> --output outputs/part.step
 python -m pytest -q
@@ -109,6 +110,20 @@ python -m pytest -q
   in the script. A whole house is outside RoomSpec by design.
   No Blueprint build has been run yet; the skill is installed at
   ~/.claude/skills/blueprint/ and its courtyard assets are fetched.
+- Small app IS built (2026-11-30, proposal docs/SKETCHUP_LIKE_SMALL_PROPOSAL.md,
+  report docs/SMALL_BUILD_REPORT.md): `python -m solidcraft_text_to_cad serve`
+  runs a stdlib-only server on http://127.0.0.1:8123 serving app/static/
+  (three.js 0.187.0 vendored, no CDN) and POST /api/plan, /api/build,
+  /api/spec/edit, GET /api/jobs/<id>, /api/styles, /api/projects.
+  Every palette or furniture change edits the spec and re-runs
+  build-interior; the viewer loads a new GLB only after gated
+  verification passes. Acceptance run 2026-11-30: forest 5.4 x 4.4 m
+  room, 52 bodies, 52/52 coloured, total volume 17,633,132,237.95 mm3;
+  palette swap to warm-terracotta passed with identical volume;
+  tree removed, 47 bodies, passed; CLI (OpenCode path) and server
+  builds give identical report volumes and 52 GLB meshes. Projects
+  live in app/projects/<name>/<version>/ (v1, v2, ...), never
+  overwritten. 84 tests pass (70 + 14 serve tests).
 - 3D creation procedure: the end-to-end methodology is
   docs/3D_CREATION_PROCEDURE.md (steps 0-10: choose the pipeline,
   read the plan into numbers, fix the material lock, plan, build,
