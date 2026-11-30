@@ -99,3 +99,13 @@ python -m pytest -q
   all palette hexes present. See docs/INTERIOR_DESIGN.md and
   outputs/interior-test-palettes/. GLB baseColorFactor is linear
   light: convert back to sRGB before comparing hexes.
+- Courtyard house IS built in Blender, not SolidCraft (2026-11-30):
+  `examples/courtyard-house/build_house.py` is one script, 1,009
+  objects, every part its own object, verified headless in Blender
+  4.2.3 (Cycles 64 samples, OIDN, 1280x720). Renders in
+  `examples/courtyard-house/renders/`; reference images and the plan
+  sketch in `reference/`; full notes in docs/BLUEPRINT_HOUSE.md.
+  The sketch did not add up, so the build uses the corrected layout
+  in the script. A whole house is outside RoomSpec by design.
+  No Blueprint build has been run yet; the skill is installed at
+  ~/.claude/skills/blueprint/ and its courtyard assets are fetched.
