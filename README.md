@@ -133,7 +133,8 @@ the photoreal reference images in `examples/courtyard-house/reference/`.
   commands, expected checks), courtyard-house (Blender build script,
   renders, reference images)
 - `docs/`: best practices, architecture, SolidCraft MCP, verification,
-  room spec, live test, room test, Blueprint courtyard house
+  room spec, live test, room test, Blueprint courtyard house,
+  creation guidelines, 3D creation procedure
 - `scripts/doctor.py`, `tests/`, `.github/workflows/ci.yml`
 
 ## License
