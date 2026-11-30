@@ -11,6 +11,7 @@ venv/
 
 # Outputs (per-run artefacts, never committed)
 outputs/
+app/projects/
 *.sc
 *.step
 *.stp
