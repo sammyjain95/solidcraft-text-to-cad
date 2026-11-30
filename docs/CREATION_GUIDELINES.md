@@ -5,7 +5,9 @@ Date: 2026-11-30. Source: the whole exercise from 2026-11-28 to
 interior rooms, the Blueprint courtyard house in Blender, its
 renders, and its interactive viewer. Every rule below cost us a
 failed run, a bad render, or a wrong claim. Follow them before
-building, not after.
+building, not after. The step-by-step procedure this file's rules
+belong to is `docs/3D_CREATION_PROCEDURE.md`: that file says what
+to do, this file says what not to do and why.
 
 ## 1. Read the plan into numbers before you build anything
 
