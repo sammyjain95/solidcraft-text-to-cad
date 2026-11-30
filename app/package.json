@@ -1,0 +1,9 @@
+{
+  "name": "solidcraft-small-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SolidCraft Small viewer: vendored three.js 0.187.0, served locally, no CDN.",
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}
