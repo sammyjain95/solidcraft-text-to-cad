@@ -199,7 +199,49 @@ to do, this file says what not to do and why.
   them. SketchUp-like app size, HVS Phase 3 fee, wall thickness:
   all of these were his call, not ours.
 
-## 11. The short version, for the next build
+## 11. The colourful variant: a colour lock must cover the whole house
+
+Why the original courtyard house read muted: its palette was a
+deliberately restrained Japanese one, near-black charred cedar,
+pale plaster, dark grey roof, so only the red maple and the green
+moss popped, while the rooms read beige. The room was colourful
+(the furnished interior test) and the house was not, because the
+colour lock stopped at the room.
+
+- A colour lock must cover the WHOLE house, exterior as well as
+  interior, not just the room. Cladding, posts, plates, roof,
+  plaster, floors, shoji, furniture: every material category
+  changes, or the frame stays muted and only the furniture pops.
+- A variant is a new lock, not a tweak. The colourful variant
+  (`recolour_house.py`, `house-colorful.blend`) uses terracotta
+  cladding and posts, a deep teal roof, sage plaster, honey-oak
+  floors, teal chairs, a mustard bed and a coral pillow, with the
+  red maple kept red and the moss kept green.
+- Recolour procedure: open the original blend, reassign materials
+  (plus object-level furniture accents), save as
+  `house-colorful.blend`, never overwrite the original. Print a
+  before/after material table (old sRGB hex to new sRGB hex) so
+  the change is auditable. Render the same four shots as the
+  original, same cameras, so the two versions compare directly.
+- Judge a render on the whole frame, not just the room. The
+  colourful aerial is genuinely colourful; the colourful tatami
+  shot is still half blank sage wall. A colourful room inside a
+  muted frame is still a muted render.
+
+## 12. Bounded edits: one change at a time
+
+- Every edit is one change at a time, with three parts: where is
+  the change, what replaces it, what must remain.
+- Approve one edit, then use the approved version as the next
+  reference. Never edit a rejected output repeatedly; restart
+  from the original.
+- Branch alternatives from the same original, so comparisons
+  stay fair. Label versions (original, colourful, cutaway), and
+  never let two variants share a filename.
+- This applies to renders, to the viewer, and to the docs: one
+  change, one approval, one new reference.
+
+## 13. The short version, for the next build
 
 1. Read the plan into numbers. List what does not add up.
 2. List every assumption. Invent nothing silently.
@@ -210,3 +252,5 @@ to do, this file says what not to do and why.
 7. Push text file by file with SHA read-back. Binaries by web
    upload or real git push, never through the text API.
 8. If it is not verified, say it is not verified.
+9. Colour must cover the whole house, not just the room.
+10. One edit at a time: where, what replaces it, what remains.
