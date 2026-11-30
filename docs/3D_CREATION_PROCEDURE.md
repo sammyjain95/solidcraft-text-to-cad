@@ -47,6 +47,24 @@ Exit criterion: a reader who has never seen the sketch can rebuild
 the layout from your numbers alone. If they cannot, the plan is
 not finished.
 
+### Plan preparation (inspired by 3droomdesign.ai/guides)
+
+Before the plan is even read, prepare the source image in four
+steps: clear closed walls, dimensions with units plus one scale
+anchor, remove competing labels and watermarks, export a clean
+PNG or JPG. A plan with a watermark across the rooms, or with
+two different scales, is not ready to read.
+
+### Read-back gate (mandatory, before building)
+
+Read the prepared plan back, in writing, and wait for
+confirmation before building: room count, entrance position,
+kitchen and bathroom positions, how the rooms connect, and a
+list of unclear walls and symbols as questions. Do not invent
+dimensions to fill the unclear parts. If the read-back is wrong,
+the plan is wrong, and building on it wastes the whole render.
+Inspiration: 3droomdesign.ai/guides.
+
 ## 2. Fix the material lock
 
 Write the material list once, use it everywhere, change it
@@ -63,6 +81,18 @@ room looking out at the maple, along the veranda after rain.
 Keep the generated reference images next to the build, in
 `examples/courtyard-house/reference/`, with the prompts that made
 them.
+
+A variant is a new lock, not a tweak, and it must cover the whole
+house, exterior as well as interior. The colourful variant
+(`recolour_house.py`, `house-colorful.blend`) reassigns every
+material: terracotta cladding and posts, deep teal roof, sage
+plaster, honey-oak floors, teal chairs, mustard bed, coral pillow,
+red maple kept red, moss kept green. The original
+`house.blend` is never overwritten, and the recolour prints a
+before/after material table (old sRGB hex to new sRGB hex).
+Render the same four shots as the original, same cameras, so the
+two versions compare directly. Judge a render on the whole frame,
+not just the room.
 
 ## 3. Plan (SolidCraft pipeline only)
 
@@ -196,6 +226,30 @@ chairs and pillow, blank plaster wall taking half a frame, maple
 as five low-poly spheres. The renders are a design preview, not
 the photoreal reference images.
 
+### 6c. Dollhouse cutaway
+
+`render_cutaway.py` opens a house blend, hides the roof
+(`roof_panel`, `roof_strip`, `rafter`, 368 objects) and omits the
+front (south, y=0) outer walls and cladding, and renders one
+isometric shot from the SW corner (azimuth 45 deg, elevation
+about 35 deg, camera (-6, -6, 13.5) looking at (7, 7, 0.5)), so
+the whole 14 x 14 m floor reads in one frame. Render it from
+both blends, `cutaway-colorful.png` and `cutaway.png`, so original
+and colourful compare directly. Judge it on whether every room
+reads as a space; low furniture on the far side (the bed, the
+bath tub) may still hide behind the courtyard walls, and that is
+a finding to record, not a reason to re-aim blindly.
+
+### Changing a build or a render: one change at a time
+
+Every edit is one change at a time, with three parts: where is
+the change, what replaces it, what must remain. Approve one edit,
+then use the approved version as the next reference. Never edit a
+rejected output repeatedly; restart from the original. Branch
+alternatives from the same original, so comparisons stay fair.
+Label versions (original, colourful, cutaway), and never let two
+variants share a filename. Inspiration: 3droomdesign.ai/guides.
+
 ## 7. Interactive viewer
 
 ```bash
@@ -220,6 +274,13 @@ frame. A preset that shares code with a verified one is
 unconfirmed, not verified. Record which presets were clicked
 live and which were not. The GLB is not committed to the repo
 (`*.glb` stays ignored); the viewer carries its own copy.
+
+The Small app (see AGENTS.md, `python -m solidcraft_text_to_cad serve`)
+is the same viewer pattern with a prompt box in front of it: it
+plans, builds, verifies, then shows the GLB, with palette swap,
+furniture add/remove, versions, and exports. The lockstep rule
+applies to both: a new GLB loads only after gated verification
+passes; a failed build keeps the last good model on screen.
 
 ## 8. Record it in the repo
 
@@ -270,6 +331,10 @@ live and which were not. The GLB is not committed to the repo
       recorded, flaws named
 - [ ] Viewer driven live, presets clicked, unconfirmed ones
       marked unconfirmed
+- [ ] Colourful variant, if made, covers the whole house and
+      renders the same shots as the original for comparison
+- [ ] Cutaway, if made, shows every room as a space, with hidden
+      furniture recorded as a finding
 - [ ] Repo notes updated, tests pass, committed locally
 - [ ] GitHub push verified by SHA read-back, binaries accounted
       for separately
